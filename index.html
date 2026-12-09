@@ -478,6 +478,7 @@ document.getElementById('rules-list').innerHTML = [
   [RI(ART.rev()), '<b>바나나 부메랑</b>: 순서가 반대로 바뀌어요.'],
   [RI(ART.again()), '<b>물뿌리개</b>: 한 장 더 낼 수 있어요.'],
   [RI(ART.mix()), '<b>믹서기</b>: 원하는 과일로 바꿔요.'],
+  ['', '다른 사람 카드가 <b>4장 이하</b>가 되면 몇 장인지 안 보이고 <b>× ?</b> 로 표시돼요.'],
   ['', '한 장 남으면 <b>원카드!</b> 버튼! 다른 사람이 먼저 누르면 2장, 잘못 누르면 내가 2장을 가져가요.'],
 ].map(([ic, t]) => `<li>${ic || RI('<span style="margin:auto">💡</span>')}<span>${t}</span></li>`).join('');
 document.getElementById('btn-pear').innerHTML = fruitSVG('pear');
