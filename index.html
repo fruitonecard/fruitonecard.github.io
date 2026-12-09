@@ -11,7 +11,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Jua&display=swap" rel="stylesheet">
 <style>
-  :root {
+  :root { --cw: 96px; --ch: 136px; --cor: 24px; --num: 3.2rem; --pic: 80px;
     --cream: #fff3df; --paper: #fffaf0; --brown: #5a3a28; --brown-soft: #8a6a52;
     --gold: #f0c96a; --gold-dark: #d9a93f; --pink: #ff9aa2; --pink-dark: #e8737f;
     --green: #8bcf6e; --green-dark: #5fae47; --line: rgba(217,169,63,.18);
@@ -31,6 +31,37 @@
   .ri svg { width: 100%; height: 100%; }
   .ri.bw svg { filter: grayscale(1); }
   .screen { display: none; }
+  /* 화면 크기 설정 */
+  .view-switch { position: fixed; top: 8px; right: 8px; z-index: 30; display: flex; align-items: center; gap: 5px; background: #fff; color: var(--brown);
+    border: 2px solid var(--brown); border-radius: 12px; padding: 3px 10px; font-size: .78rem; box-shadow: 0 2px 0 var(--brown); }
+  .view-switch svg { width: 15px; height: 11px; }
+  .view-switch:active:not(:disabled) { transform: translateY(2px); box-shadow: 0 0 0 var(--brown); }
+  body.phone .view-switch { font-size: .72rem; padding: 2px 8px; }
+  body.tablet { --cw: 84px; --ch: 120px; --cor: 21px; --num: 2.8rem; --pic: 70px; }
+  body.tablet .game { margin-top: 40px; padding: 16px 14px; border-radius: 30px; }
+  body.tablet .opp { min-width: 140px; padding: 8px 16px; }
+  body.tablet .opp .name { font-size: 1.15rem; } body.tablet .opp .count { font-size: 1.9rem; }
+  body.phone { --cw: 62px; --ch: 90px; --cor: 15px; --num: 2rem; --pic: 50px; }
+  body.phone .game { margin: 36px 6px 10px; padding: 10px 6px; border-radius: 22px; border-width: 3px; }
+  body.phone .opponents { gap: 6px; margin-bottom: 8px; }
+  body.phone .opp { min-width: 0; flex: 1 1 28%; padding: 5px 6px; border-radius: 14px; }
+  body.phone .opp .name { font-size: .85rem; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  body.phone .opp .count { font-size: 1.3rem; } body.phone .opp .count .mini-back { width: 16px; height: 22px; }
+  body.phone .table { gap: 10px; padding: 10px 12px; border-radius: 18px; border-width: 3px; }
+  body.phone .status-box { min-width: 0; padding: 6px 8px; font-size: .8rem; border-radius: 14px; }
+  body.phone .status-box .big { font-size: 1rem; } body.phone .status-box .big svg { width: 24px; height: 24px; }
+  body.phone .pile .label { font-size: .75rem; }
+  body.phone .my-area { padding: 8px 4px 4px; border-radius: 18px; margin-top: 8px; }
+  body.phone .turn-msg { font-size: 1.15rem; } body.phone .log { font-size: .8rem; margin-bottom: 6px; }
+  body.phone .controls button { font-size: 1rem; padding: 8px 14px; } body.phone .onecard-btn { font-size: 1.05rem; }
+  body.phone .card { border-width: 2px; border-radius: 10px; box-shadow: 0 3px 0 var(--brown); }
+  body.phone .card .frame { inset: 3px; border-radius: 7px; }
+  body.phone .card .tl, body.phone .card .tr { top: 4px; } body.phone .card .bl, body.phone .card .br { bottom: 4px; }
+  body.phone .card .tl, body.phone .card .bl { left: 4px; } body.phone .card .tr, body.phone .card .br { right: 4px; }
+  body.phone .back { padding: 4px; } body.phone .back svg { width: 40px; height: 40px; }
+  body.phone .hand { padding: 14px 4px 6px; }
+  body.phone .home { padding-top: 56px; }
+  .onecard-btn:disabled { filter: grayscale(.7) opacity(.55); }
   .screen.active { display: block; }
 
   /* 버튼: 아래 그림자가 있는 통통한 버튼 */
@@ -78,7 +109,7 @@
   .avatar { display: inline-block; width: 30px; height: 30px; vertical-align: middle; margin-right: 6px; }
 
   /* 게임 화면 */
-  .game { max-width: 960px; margin: 18px auto; padding: 22px 20px 18px; background: var(--paper); border: 4px solid var(--brown); border-radius: 36px; box-shadow: 0 8px 0 rgba(90,58,40,.25); }
+  .game { max-width: 960px; margin: 42px auto 18px; padding: 22px 20px 18px; background: var(--paper); border: 4px solid var(--brown); border-radius: 36px; box-shadow: 0 8px 0 rgba(90,58,40,.25); }
   .my-area { margin-top: 14px; background: #fff; border: 3px solid var(--brown); border-radius: 28px; padding: 14px 12px 8px; box-shadow: inset 0 -5px 0 rgba(240,201,106,.35); }
   .opp .count .x { font-size: .7em; color: var(--pink-dark); margin: 0 2px 0 4px; transform: translateY(-1px); display: inline-block; }
   .opponents { display: flex; gap: 12px; justify-content: center; flex-wrap: wrap; margin-bottom: 14px; }
@@ -92,7 +123,7 @@
   .table { background: #fde3b0; border: 4px solid var(--brown); border-radius: 26px; padding: 14px 26px; width: fit-content; margin: 0 auto; display: flex; justify-content: center; align-items: center; gap: 22px; flex-wrap: wrap; box-shadow: inset 0 -6px 0 rgba(90,58,40,.12), 0 6px 0 rgba(90,58,40,.25); }
   .pile { text-align: center; }
   .pile .label { font-size: .95rem; margin-top: 8px; }
-  .back { width: 96px; height: 136px; border-radius: 14px; border: 3px solid var(--brown); cursor: pointer; display: flex; align-items: center; justify-content: center;
+  .back { width: var(--cw); height: var(--ch); border-radius: 14px; border: 3px solid var(--brown); cursor: pointer; display: flex; align-items: center; justify-content: center;
     background: #fff; box-shadow: 0 4px 0 var(--brown); padding: 6px; }
   .back .inner { width: 100%; height: 100%; border-radius: 9px; background: repeating-linear-gradient(45deg, var(--gold) 0 8px, #f6d98f 8px 16px); display: flex; align-items: center; justify-content: center; }
   .back svg { width: 58px; height: 58px; }
@@ -107,24 +138,27 @@
   .controls { display: flex; gap: 14px; justify-content: center; margin-bottom: 14px; }
   .onecard-btn { font-size: 1.3rem; padding: 12px 28px; }
   .me-info { text-align: center; font-size: 1.1rem; margin-bottom: 4px; }
-  .hand { display: flex; justify-content: center; padding: 18px 10px 10px; min-height: 170px; }
-  .hand .card { margin-left: -12px; cursor: pointer; transition: transform .15s; }
+  .hand-row { display: flex; justify-content: center; }
+  .hand-row + .hand-row { margin-top: calc(var(--ch) * -0.3); }
+  .hand { display: flex; flex-direction: column; align-items: center; padding: 18px 10px 10px; min-height: calc(var(--ch) + 34px); width: 100%; overflow: visible; }
+  .hand .card { margin-left: var(--ov, -12px); cursor: pointer; transition: transform .15s; }
   .hand .card:first-child { margin-left: 0; }
+  .hand-row .card { position: relative; }
   .hand .card.playable:hover { transform: translateY(-16px) rotate(-2deg); z-index: 5; }
   .hand .card.playable { transform: translateY(-6px); }
   .hand .card.unplayable { filter: brightness(.82) saturate(.6); cursor: not-allowed; }
 
   /* 카드 */
-  .card { position: relative; width: 96px; height: 136px; background: #fff; border-radius: 14px; border: 3px solid var(--brown);
+  .card { position: relative; width: var(--cw); height: var(--ch); background: #fff; border-radius: 14px; border: 3px solid var(--brown);
     box-shadow: 0 4px 0 var(--brown); flex-shrink: 0; user-select: none; }
   .card .frame { position: absolute; inset: 4px; border-radius: 9px; background: var(--bg); }
-  .card .corner { position: absolute; width: 24px; height: 24px; }
+  .card .corner { position: absolute; width: var(--cor); height: var(--cor); }
   .card .corner svg { width: 100%; height: 100%; }
   .card .tl { top: 6px; left: 6px; } .card .tr { top: 6px; right: 6px; }
   .card .bl { bottom: 6px; left: 6px; transform: rotate(180deg); } .card .br { bottom: 6px; right: 6px; transform: rotate(180deg); }
-  .card .center { position: absolute; inset: 26px 6px; display: flex; flex-direction: column; align-items: center; justify-content: center; text-align: center; }
-  .card .num { font-size: 3.2rem; line-height: 1; color: var(--c); -webkit-text-stroke: 2px var(--brown); paint-order: stroke fill; text-shadow: 0 3px 0 var(--brown); }
-  .card .pic svg { width: 80px; height: 80px; display: block; }
+  .card .center { position: absolute; inset: calc(var(--cor) + 2px) 6px; display: flex; flex-direction: column; align-items: center; justify-content: center; text-align: center; }
+  .card .num { font-size: var(--num); line-height: 1; color: var(--c); -webkit-text-stroke: 2px var(--brown); paint-order: stroke fill; text-shadow: 0 3px 0 var(--brown); }
+  .card .pic svg { width: var(--pic); height: var(--pic); display: block; }
   .card .txt { font-size: .78rem; margin-top: 2px; background: #fff; border: 2px solid var(--brown); border-radius: 8px; padding: 0 6px; white-space: nowrap; }
   .card.joker-b .pic, .card.joker-b .corner { filter: grayscale(1) contrast(1.1); }
 
@@ -140,6 +174,7 @@
 </style>
 </head>
 <body>
+<button class="view-switch" id="view-switch" onclick="nextView()"><svg viewBox="0 0 24 18" width="22" height="16"><rect x="2" y="2" width="20" height="14" rx="3" fill="none" stroke="currentColor" stroke-width="2.4"/></svg><span id="view-label">화면: 자동</span></button>
 
 <!-- 1. 첫 화면 -->
 <div id="screen-home" class="screen active">
@@ -208,7 +243,7 @@
     <div class="log" id="log"></div>
     <div class="controls">
       <button class="green txt-stroke" id="btn-draw" onclick="humanDraw()">카드 가져오기</button>
-      <button class="pink txt-stroke onecard-btn" onclick="pressOneCardBtn()">원카드!</button>
+      <button class="pink txt-stroke onecard-btn" id="btn-one" onclick="pressOneCardBtn()">원카드!</button>
     </div>
     <div class="me-info" id="me-info"></div>
     <div class="hand" id="hand"></div>
@@ -614,7 +649,7 @@ function normalize(s) {
   s.deck = s.deck || []; s.discard = s.discard || [];
   s.activeFruit = s.activeFruit ?? null;
   s.pending = s.pending || 0; s.attackPower = s.attackPower || 0;
-  s.over = !!s.over; s.waitingFruit = !!s.waitingFruit;
+  s.over = !!s.over; s.waitingFruit = !!s.waitingFruit; s.pressed = s.pressed || [];
   return s;
 }
 
@@ -729,7 +764,7 @@ function drawTurn(playerId) {
   advance(1);
 }
 
-function advance(steps) { G.turn = nextIndex(steps); commit(); nextTurnHook(); }
+function advance(steps) { G.turn = nextIndex(steps); G.pressed = []; commit(); nextTurnHook(); }
 
 function nextTurnHook() {
   if (!G || G.over) return;
@@ -746,6 +781,9 @@ function endGame(winner) {
 function pressOneCard(pressId) {
   if (!G || G.over) return;
   const presser = byId(pressId); if (!presser) return;
+  G.pressed = G.pressed || [];
+  if (G.pressed.includes(pressId)) return; // 한 턴에 한 번만
+  G.pressed.push(pressId);
   if (presser.hand.length === 1 && !presser.declared) {
     presser.declared = true;
     gameToast(`${presser.name}: 원카드! 🍎`); log(`${presser.name}이(가) 원카드를 외쳤어요`);
@@ -790,7 +828,12 @@ function botMove(id) {
 
 /* ----- 내 입력 ----- */
 function humanDraw() { if (G && !G.over && cur().id === myId) send({ type: 'draw' }); }
-function pressOneCardBtn() { if (G && !G.over) send({ type: 'one' }); }
+function pressOneCardBtn() {
+  if (!G || G.over) return;
+  if ((G.pressed || []).includes(myId)) return toast('원카드는 한 턴에 한 번만 누를 수 있어요');
+  document.querySelector('.onecard-btn').disabled = true;
+  send({ type: 'one' });
+}
 function pickFruit(f) { hideModal('fruit-modal'); send({ type: 'fruit', fruit: f }); }
 document.getElementById('hand').addEventListener('click', e => {
   const el = e.target.closest('.card'); if (!el || !G) return;
@@ -836,7 +879,8 @@ function renderGame() {
   meInfo.textContent = `${me.name} (나) · ${me.hand.length}장${me.declared ? ' · 원카드!' : ''}`;
 
   const sorted = [...me.hand].sort((a, b) => (FRUIT_KEYS.indexOf(a.fruit) - FRUIT_KEYS.indexOf(b.fruit)) || ((a.n || 99) - (b.n || 99)));
-  document.getElementById('hand').innerHTML = sorted.map(c => cardHTML(c, myTurn && !G.waitingFruit ? (canPlay(c) ? 'playable' : 'unplayable') : '')).join('');
+  layoutHand(sorted.map(c => cardHTML(c, myTurn && !G.waitingFruit ? (canPlay(c) ? 'playable' : 'unplayable') : '')));
+  document.getElementById('btn-one').disabled = (G.pressed || []).includes(myId);
 
   // 과일 바꾸기 창
   if (G.waitingFruit && G.waitingFor === myId) {
@@ -856,6 +900,54 @@ function renderGame() {
     showModal('end-modal');
   } else hideModal('end-modal');
 }
+
+
+/* ----- 카드가 많아져도 칸 안에 들어가게: 겹치고, 너무 많으면 여러 줄로 ----- */
+let lastHand = [];
+function layoutHand(cardsHtml) {
+  lastHand = cardsHtml;
+  const hand = document.getElementById('hand');
+  const cw = parseFloat(getComputedStyle(document.body).getPropertyValue('--cw')) || 96;
+  const avail = (hand.clientWidth || 600) - 20;
+  const base = document.body.classList.contains('phone') ? -8 : -12;
+  const minShow = cw * 0.5;                    // 카드가 최소 절반은 보이게
+  const perRow = Math.max(1, Math.floor((avail - cw) / minShow) + 1);
+  const rows = Math.ceil(cardsHtml.length / perRow) || 1;
+  const each = Math.ceil(cardsHtml.length / rows);
+  let html = '';
+  for (let r = 0; r < rows; r++) {
+    const part = cardsHtml.slice(r * each, (r + 1) * each);
+    const n = part.length;
+    const ov = n < 2 ? 0 : Math.min(base, (avail - cw) / (n - 1) - cw);
+    html += `<div class="hand-row" style="--ov:${ov}px">${part.join('')}</div>`;
+  }
+  hand.innerHTML = html;
+}
+function fitHand() { if (G && lastHand.length) layoutHand(lastHand); }
+window.addEventListener('resize', fitHand);
+
+/* ----- 화면 크기 설정: 버튼을 누를 때마다 자동 → PC → 태블릿 → 폰 순서로 바뀜 ----- */
+const VIEWS = ['auto', 'pc', 'tablet', 'phone'];
+const VIEW_NAMES = { auto: '자동', pc: 'PC', tablet: '태블릿', phone: '폰' };
+let viewMode = 'auto';
+try { viewMode = localStorage.getItem('onecard-view') || 'auto'; } catch (e) {}
+if (!VIEWS.includes(viewMode)) viewMode = 'auto';
+function applyView() {
+  const w = window.innerWidth;
+  const v = viewMode === 'auto' ? (w < 600 ? 'phone' : w < 1100 ? 'tablet' : 'pc') : viewMode;
+  document.body.classList.remove('tablet', 'phone');
+  if (v !== 'pc') document.body.classList.add(v);
+  document.getElementById('view-label').textContent = '화면: ' + VIEW_NAMES[viewMode];
+  if (G) fitHand();
+}
+function nextView() {
+  viewMode = VIEWS[(VIEWS.indexOf(viewMode) + 1) % VIEWS.length];
+  try { localStorage.setItem('onecard-view', viewMode); } catch (e) {}
+  applyView();
+  toast('화면: ' + VIEW_NAMES[viewMode]);
+}
+window.addEventListener('resize', () => { if (viewMode === 'auto') applyView(); });
+applyView();
 
 /* ----- 공통 UI ----- */
 function show(id) { document.querySelectorAll('.screen').forEach(s => s.classList.toggle('active', s.id === id)); }
